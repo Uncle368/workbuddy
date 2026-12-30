@@ -40,11 +40,9 @@ python scripts/validate_package.py assets/wb-launch-advisor --zip dist/wb-launch
 python scripts/validate_package.py assets/wb-package-checker --zip dist/wb-package-checker.zip
 ```
 
-## 提交前必改
+## 提交前确认
 
-- `assets/workbuddy-open-platform-publisher/SKILL.md` 的 `author` 改为你的开放平台开发者昵称
-- `assets/wb-launch-advisor/.codebuddy-plugin/plugin.json` 的 `author.email` 改为真实邮箱（当前为占位）
-- `assets/wb-package-checker/skills/asset-package-checker/SKILL.md` 的 `author` 改为你的昵称
+- 三处作者字段已填为 `Uncle368` 与 GitHub 隐私邮箱 `374945466+Uncle368@users.noreply.github.com`；如开放平台昵称不同或需接收审核邮件，请改为真实昵称与邮箱
 - 完成开放平台实名认证与「设置 → 开发者信息」审核，否则发布入口不解锁
 
 详细步骤见 `docs/submission.md`。

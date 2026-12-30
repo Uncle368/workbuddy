@@ -4,7 +4,7 @@
   "description": "Reviews WorkBuddy Open Platform Skill, Expert and Connector packages against official specs and gives actionable fixes.",
   "author": {
     "name": "Uncle368",
-    "email": "developer@example.com"
+    "email": "374945466+Uncle368@users.noreply.github.com"
   },
   "agents": ["./agents/launch-advisor.md"],
   "expertType": "agent",

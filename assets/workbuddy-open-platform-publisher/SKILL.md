@@ -14,7 +14,7 @@ examples_en:
 - "Check whether my expert package meets the Open Platform field rules"
 - "What files and auth config do I need to publish my API as a Connector?"
 version: 1.0.0
-author: "独立开发者"
+author: "Uncle368"
 ---
 
 # 开放平台上架助手

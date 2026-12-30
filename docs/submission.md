@@ -6,13 +6,15 @@
 2. 进入「设置 → 开发者信息」补齐头像（512×512）、全平台唯一昵称（2–20 字）、简介（20–120 字）、联系方式；等待信息审核通过。
 3. 确认账号无违规记录。
 
-## 1. 替换占位字段
+## 1. 作者信息（已填，可按需调整）
 
-| 文件 | 字段 | 替换为 |
+| 文件 | 字段 | 当前值 |
 |---|---|---|
-| `assets/workbuddy-open-platform-publisher/SKILL.md` | `author` | 你的开发者昵称 |
-| `assets/wb-launch-advisor/.codebuddy-plugin/plugin.json` | `author.email` | 真实联系邮箱 |
-| `assets/wb-package-checker/skills/asset-package-checker/SKILL.md` | `author` | 你的开发者昵称 |
+| `assets/workbuddy-open-platform-publisher/SKILL.md` | `author` | `Uncle368` |
+| `assets/wb-launch-advisor/.codebuddy-plugin/plugin.json` | `author.email` | `374945466+Uncle368@users.noreply.github.com`（GitHub 隐私邮箱，若需接收审核通知请改为真实邮箱） |
+| `assets/wb-package-checker/skills/asset-package-checker/SKILL.md` | `author` | `Uncle368` |
+
+> 若你的开放平台开发者昵称不是 `Uncle368`，请同步修改上述两处 `author`，再重新校验与打包。
 
 ## 2. 本地校验并打包
 
