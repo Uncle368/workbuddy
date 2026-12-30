@@ -38,8 +38,8 @@ python scripts/validate_package.py assets/wb-package-checker --zip dist/wb-packa
 ```text
 请按 WorkBuddy 开放平台 Skill 规范，帮我以免费模式创建并上架这个技能：
 - 技能标识：workbuddy-open-platform-publisher
-- 中文展示名：开放平台上架助手
-- 英文展示名：Open Platform Publisher
+- 中文展示名：开放平台上架助手（Uncle368）
+- 英文展示名：Open Platform Publisher by Uncle368
 - 作者：Uncle368
 - 版本：1.0.0
 - 收费模式：免费
@@ -58,7 +58,7 @@ python scripts/validate_package.py assets/wb-package-checker --zip dist/wb-packa
 
 | 资产 | 入口 | 审核后动作 |
 |---|---|---|
-| 开放平台上架助手（Skill） | 技能市场「添加技能 → 创建技能」或上传 zip | 过审后可先免费上架，签约开通收款后再切换付费并定价 |
+| 开放平台上架助手（Uncle368）（Skill） | 技能市场「添加技能 → 创建技能」或上传 zip | 过审后可先免费上架，签约开通收款后再切换付费并定价 |
 | 阿达（专家） | 「我的专家 → 创建专家」或上传 zip | 过审后切换付费专家（买断或订阅） |
 | 资产包校验器（连接器） | 打包提交至 WorkBuddy 团队审核 | 审核通过后为「待发布」，**需手动点击发布**才上架；正式公网分发前需先部署 HTTPS MCP 或发布 npm 包 |
 

@@ -1,7 +1,7 @@
 ---
 name: workbuddy-open-platform-publisher
-display_name: 开放平台上架助手
-display_name_en: Open Platform Publisher
+display_name: "开放平台上架助手（Uncle368）"
+display_name_en: "Open Platform Publisher by Uncle368"
 description: 将方法、角色或外部服务打包并上架到 WorkBuddy 开放平台，覆盖 Skill、专家、连接器三类资产的规范自查与提交流程。
 description_zh: 按 WorkBuddy 开放平台官方规范，生成并自查 Skill、专家、连接器资产包，协助完成实名认证、字段校验、打包与上架。
 description_en: Package and publish Skills, Experts, and Connectors to the WorkBuddy Open Platform with official-spec validation and submission checklists.
@@ -17,7 +17,7 @@ version: 1.0.0
 author: "Uncle368"
 ---
 
-# 开放平台上架助手
+# 开放平台上架助手（Uncle368）
 
 帮助用户把已有的工作方法、行业角色或外部服务，按 WorkBuddy 开放平台（open.workbuddy.cn）的官方规范打包、自查并提交上架。
 
