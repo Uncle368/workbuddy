@@ -14,7 +14,7 @@ wb-launch-advisor/
 
 ## 提交前检查
 
-1. 将 `plugin.json` 中 `author.email` 替换为你的真实联系邮箱（当前为 `developer@example.com` 占位）。
+1. 确认 `plugin.json` 中 `author.email` 为可接收审核通知的邮箱（当前为 `374945466+Uncle368@users.noreply.github.com`，如需收通知请改为真实邮箱）。
 2. 运行校验：`python scripts/validate_package.py assets/wb-launch-advisor`。
 3. 打包 zip（第一层目录为 `wb-launch-advisor/`）：`python scripts/validate_package.py assets/wb-launch-advisor --zip dist/wb-launch-advisor.zip`。
 4. 在开放平台「我的专家 → 创建专家」提交审核；审核通过后完成微信签约并切换为付费专家。
