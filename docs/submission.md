@@ -27,32 +27,29 @@ python scripts/validate_package.py assets/wb-package-checker --zip dist/wb-packa
 
 三个命令均应输出 `[PASS]`；zip 内第一层为 `{asset-name}/` 目录。推送到 GitHub 后 CI 也会自动重复该流程并提供 artifact 下载。
 
-## 2.5 首个免费 Skill 的直接操作（冷启动）
+## 2.5 首个免费 Skill 的直接操作（实测流程）
 
 目标：先让 `workbuddy-open-platform-publisher` 以**免费模式**过审，拿到第 1 个过审记录，为后续开通收款与切换付费解锁条件。
 
-1. 登录 https://open.workbuddy.cn/，确认「设置 → 认证信息」已通过实名认证，且「设置 → 开发者信息」已审核通过（否则发布入口不解锁）。
-2. 进入 **技能市场 → 右上角【添加技能】→【创建技能】**，跳转进入对话创建流程。
-3. 上传 `dist/workbuddy-open-platform-publisher.zip`（首层目录 `workbuddy-open-platform-publisher/`，6 个文件，11,970 bytes），并粘贴以下提示词：
+入口：https://open.workbuddy.cn/ → **技能市场 → 右上角【添加技能】→【创建技能】**，进入三步向导。
 
-```text
-请按 WorkBuddy 开放平台 Skill 规范，帮我以免费模式创建并上架这个技能：
-- 技能标识：workbuddy-open-platform-publisher
-- 中文展示名：开放平台上架助手（Uncle368）
-- 英文展示名：Open Platform Publisher by Uncle368
-- 作者：Uncle368
-- 版本：1.0.0
-- 收费模式：免费
-- 附件：workbuddy-open-platform-publisher.zip
-请直接解析 zip 包创建技能，保持 name、author、version 及 SKILL.md frontmatter 原样，不要改写身份字段。
-```
+### Step 1 配置技能
+- 上传 `dist/workbuddy-open-platform-publisher.zip`（首层目录 `workbuddy-open-platform-publisher/`，6 个文件，11,986 bytes）。
+- **实测踩坑**：`display_name` 在同类型资产中必须全局唯一。首次提交「开放平台上架助手」被驳回：`该名称"开放平台上架助手"已被使用，请修改 SKILL.md 中的 display_name（需在同类型资产中保持唯一）后重新提交`。已改为 `开放平台上架助手（Uncle368）` / `Open Platform Publisher by Uncle368`，`name` 与 `version` 不变。
 
-4. 若页面还有额外表单字段，按 `SKILL.md` frontmatter 原值填写：
-   - 简介：`description_zh` / `description_en`
-   - 「试试这样用」：`examples_zh` / `examples_en`（各 3 条）
-   - 收费模式：**免费**（先拿过审记录；微信签约后可在后台切换为付费并定价）
-5. 提交后等待安全扫描 + AI 审核 + 人工抽检；若提示 zip 解析失败，对照 `references/skill-spec.md` 检查目录与必填字段，仍失败可邮件 `openworkbuddy@tencent.com`。
-6. 过审后记录审核通过状态，再进入「收入变现」完成微信签约，把该 Skill 切换为付费（买断/订阅二选一，发布后不可更改）。
+### Step 2 确认信息
+- 平台自动解析能力包并生成 `os_` 开头的技能 ID（本次为 `os_834a4502b92942c8`）；「市场展示名称」等解析项**不可修改**，仅供核对。
+- **市场展示分类 \***：选「开发工具 / 开发者工具 / 编程开发」中最接近的一项。
+- **头像（可重新上传）**：512×512px、≤500KB、仅 JPG/PNG；可用 `dist/skill-avatar.png`（5,896 bytes）。
+- **服务类目 \***：至少 1 个、至多 5 个；建议只选 1–2 个精准类目（开发者服务 / 效率工具）。
+- **技能简介 / 示例提示词**：按 `SKILL.md` frontmatter 原值填写，不要改写成营销话术：
+  - `description_zh`：按 WorkBuddy 开放平台官方规范，生成并自查 Skill、专家、连接器资产包，协助完成实名认证、字段校验、打包与上架。
+  - `examples_zh`：见 `SKILL.md` 的 3 条中文示例。
+
+### Step 3 提交
+- 收费模式选**免费**（不填价格、不选买断/订阅），勾选协议后提交审核。
+- 等待安全扫描 + AI 审核 + 人工抽检；若提示 zip 解析失败，对照 `references/skill-spec.md` 检查目录与必填字段，仍失败可邮件 `openworkbuddy@tencent.com`。
+- 过审后记录审核通过状态，再进入「收入变现」完成微信签约，把该 Skill 切换为付费（买断/订阅二选一，发布后不可更改）。
 
 ## 3. 分别提交
 
