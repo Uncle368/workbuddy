@@ -27,6 +27,33 @@ python scripts/validate_package.py assets/wb-package-checker --zip dist/wb-packa
 
 三个命令均应输出 `[PASS]`；zip 内第一层为 `{asset-name}/` 目录。推送到 GitHub 后 CI 也会自动重复该流程并提供 artifact 下载。
 
+## 2.5 首个免费 Skill 的直接操作（冷启动）
+
+目标：先让 `workbuddy-open-platform-publisher` 以**免费模式**过审，拿到第 1 个过审记录，为后续开通收款与切换付费解锁条件。
+
+1. 登录 https://open.workbuddy.cn/，确认「设置 → 认证信息」已通过实名认证，且「设置 → 开发者信息」已审核通过（否则发布入口不解锁）。
+2. 进入 **技能市场 → 右上角【添加技能】→【创建技能】**，跳转进入对话创建流程。
+3. 上传 `dist/workbuddy-open-platform-publisher.zip`（首层目录 `workbuddy-open-platform-publisher/`，6 个文件，11,970 bytes），并粘贴以下提示词：
+
+```text
+请按 WorkBuddy 开放平台 Skill 规范，帮我以免费模式创建并上架这个技能：
+- 技能标识：workbuddy-open-platform-publisher
+- 中文展示名：开放平台上架助手
+- 英文展示名：Open Platform Publisher
+- 作者：Uncle368
+- 版本：1.0.0
+- 收费模式：免费
+- 附件：workbuddy-open-platform-publisher.zip
+请直接解析 zip 包创建技能，保持 name、author、version 及 SKILL.md frontmatter 原样，不要改写身份字段。
+```
+
+4. 若页面还有额外表单字段，按 `SKILL.md` frontmatter 原值填写：
+   - 简介：`description_zh` / `description_en`
+   - 「试试这样用」：`examples_zh` / `examples_en`（各 3 条）
+   - 收费模式：**免费**（先拿过审记录；微信签约后可在后台切换为付费并定价）
+5. 提交后等待安全扫描 + AI 审核 + 人工抽检；若提示 zip 解析失败，对照 `references/skill-spec.md` 检查目录与必填字段，仍失败可邮件 `openworkbuddy@tencent.com`。
+6. 过审后记录审核通过状态，再进入「收入变现」完成微信签约，把该 Skill 切换为付费（买断/订阅二选一，发布后不可更改）。
+
 ## 3. 分别提交
 
 | 资产 | 入口 | 审核后动作 |
