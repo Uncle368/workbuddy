@@ -1,0 +1,32 @@
+name: Validate and Package Assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate expert avatar
+        run: python scripts/make_avatar.py assets/wb-launch-advisor/avatars/expert.png
+      - name: Validate all asset packages
+        run: |
+          set -e
+          mkdir -p dist
+          python scripts/validate_package.py assets/workbuddy-open-platform-publisher --zip dist/workbuddy-open-platform-publisher.zip
+          python scripts/validate_package.py assets/wb-launch-advisor --zip dist/wb-launch-advisor.zip
+          python scripts/validate_package.py assets/wb-package-checker --zip dist/wb-package-checker.zip
+      - name: Verify MCP server responds
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | node assets/wb-package-checker/mcp-server.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbuddy-assets
+          path: dist/*.zip

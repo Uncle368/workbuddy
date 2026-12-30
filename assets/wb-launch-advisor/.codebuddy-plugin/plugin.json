@@ -1,0 +1,50 @@
+{
+  "name": "wb-launch-advisor",
+  "version": "1.0.0",
+  "description": "Reviews WorkBuddy Open Platform Skill, Expert and Connector packages against official specs and gives actionable fixes.",
+  "author": {
+    "name": "Uncle368",
+    "email": "developer@example.com"
+  },
+  "agents": ["./agents/launch-advisor.md"],
+  "expertType": "agent",
+  "agentName": "launch-advisor",
+  "displayName": {
+    "en": "Ada",
+    "zh": "阿达"
+  },
+  "profession": {
+    "en": "Open Platform Launch Advisor",
+    "zh": "开放平台上架审核顾问"
+  },
+  "displayDescription": {
+    "zh": "专注开放平台资产上架审核自查，逐项核对技能、专家、连接器包的字段与合规风险，给出可执行的修复建议。",
+    "en": "Reviews Skill, Expert and Connector packages against WorkBuddy Open Platform specs, flags rejection risks, and gives concrete fixes."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "10-ProjectQuality",
+  "defaultInitPrompt": {
+    "zh": "帮我检查这份资产包能不能通过开放平台审核",
+    "en": "Check whether this asset package will pass Open Platform review"
+  },
+  "plugin": "wb-launch-advisor",
+  "tags": [
+    { "en": "Review Check", "zh": "审核自查" },
+    { "en": "Spec Validation", "zh": "规范校验" },
+    { "en": "Launch Strategy", "zh": "上架策略" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我检查这份资产包能不能通过开放平台审核",
+      "en": "Check whether this asset package will pass Open Platform review"
+    },
+    {
+      "zh": "我的技能 zip 解析失败，帮我定位原因",
+      "en": "My Skill zip failed to parse, help me find the cause"
+    },
+    {
+      "zh": "这个工作流适合做成付费技能还是付费专家？怎么定价？",
+      "en": "Should this workflow be a paid Skill or paid Expert, and how should I price it?"
+    }
+  ]
+}

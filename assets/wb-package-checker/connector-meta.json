@@ -1,0 +1,21 @@
+{
+  "name": "资产包校验器",
+  "name_zh": "资产包校验器",
+  "name_en": "Asset Package Checker",
+  "description": "Validate WorkBuddy Open Platform Skill, Expert and Connector packages locally before submission.",
+  "description_zh": "在本地按开放平台官方规范自查技能、专家、连接器资产包，提前定位解析失败与审核驳回风险。",
+  "description_en": "Validate WorkBuddy Open Platform Skill, Expert and Connector packages locally before submission.",
+  "source": "wb-package-checker",
+  "type": "mcp",
+  "version": "1.0.0",
+  "examples_zh": [
+    "检查这个技能目录能不能通过开放平台审核",
+    "帮我自查专家包的字段和头像规格",
+    "这个连接器包还缺哪些必填文件？"
+  ],
+  "examples_en": [
+    "Check whether this Skill directory will pass Open Platform review",
+    "Validate the fields and avatar spec of my Expert package",
+    "What required files are missing from my Connector package?"
+  ]
+}

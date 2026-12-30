@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "wb-package-checker": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./mcp-server.js"]
+    }
+  }
+}
